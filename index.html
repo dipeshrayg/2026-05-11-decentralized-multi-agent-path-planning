@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Exploring decentralized algorithms for multi-agent path planning using swarm robotics methodologies.">
+    <title>Decentralized Multi-Agent Path Planning</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f8fb;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(to right, #4caf50, #2196f3);
+            color: #fff;
+            padding: 1rem 0.5rem;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        nav {
+            background: #222;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav a {
+            color: #4caf50;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #2196f3;
+        }
+        main {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        section {
+            margin-bottom: 2rem;
+        }
+        h2 {
+            border-bottom: 2px solid #4caf50;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        ul.table-of-contents {
+            list-style: none;
+            padding: 0;
+        }
+        ul.table-of-contents li {
+            margin: 0.5rem 0;
+        }
+        ul.table-of-contents a {
+            color: #2196f3;
+            text-decoration: none;
+            transition: text-decoration 0.3s ease;
+        }
+        ul.table-of-contents a:hover {
+            text-decoration: underline;
+        }
+        .diagram {
+            margin: 2rem 0;
+            text-align: center;
+        }
+        footer {
+            background: #222;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: #4caf50;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #2196f3;
+        }
+        /* Accessibility improvements */
+        a:focus {
+            outline: 2px solid #4caf50;
+        }
+        #simulation-container {
+            margin: 2rem auto;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #333;
+        }
+        #controls {
+            margin-top: 1rem;
+            text-align: center;
+        }
+        #controls button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 0 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+        #controls button:hover {
+            background-color: #45a049;
+        }
+        #controls input[type=range] {
+            margin: 0 1rem;
+        }
+    </style>
+    <script>
+        let agents = [];
+        let canvas, ctx;
+        let simulationSpeed = 1;
+
+        function initializeSimulation() {
+            canvas = document.getElementById('simulation');
+            ctx = canvas.getContext('2d');
+            canvas.width = 600;
+            canvas.height = 400;
+
+            // Initialize agents
+            for (let i = 0; i < 10; i++) {
+                agents.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, dx: Math.random() - 0.5, dy: Math.random() - 0.5 });
+            }
+
+            updateSimulation();
+        }
+
+        function updateSimulation() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Update and render agents
+            agents.forEach(agent => {
+                agent.x += agent.dx * simulationSpeed;
+                agent.y += agent.dy * simulationSpeed;
+
+                // Bounce off the walls
+                if (agent.x < 0 || agent.x > canvas.width) agent.dx *= -1;
+                if (agent.y < 0 || agent.y > canvas.height) agent.dy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(agent.x, agent.y, 5, 0, Math.PI * 2);
+                ctx.fillStyle = '#4caf50';
+                ctx.fill();
+                ctx.stroke();
+            });
+
+            requestAnimationFrame(updateSimulation);
+        }
+
+        function addAgent() {
+            agents.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, dx: Math.random() - 0.5, dy: Math.random() - 0.5 });
+        }
+
+        function resetSimulation() {
+            agents = [];
+            initializeSimulation();
+        }
+
+        function updateSpeed(value) {
+            simulationSpeed = value / 10; // Scale slider value to a suitable speed multiplier
+        }
+
+        window.onload = () => {
+            initializeSimulation();
+        };
+
+        // Smooth scroll for table of contents
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('ul.table-of-contents a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Decentralized Multi-Agent Path Planning</h1>
+        <p>Exploring decentralized algorithms for multi-agent path planning using swarm robotics methodologies</p>
+    </header>
+
+    <nav>
+        <a href="#introduction">Introduction</a>
+        <a href="#literature-review">Literature Review</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#results">Results</a>
+        <a href="#conclusion">Conclusion</a>
+    </nav>
+
+    <main>
+        <section id="toc">
+            <h2>Table of Contents</h2>
+            <ul class="table-of-contents">
+                <li><a href="#introduction">1. Introduction</a></li>
+                <li><a href="#literature-review">2. Literature Review</a></li>
+                <li><a href="#methodology">3. Methodology</a></li>
+                <li><a href="#results">4. Results</a></li>
+                <li><a href="#conclusion">5. Conclusion</a></li>
+            </ul>
+        </section>
+
+        <section id="introduction">
+            <h2>1. Introduction</h2>
+            <p>The introduction section provides an overview of decentralized multi-agent path planning.</p>
+        </section>
+
+        <section id="literature-review">
+            <h2>2. Literature Review</h2>
+            <p>The literature review explores previous research and methodologies used in decentralized multi-agent systems.</p>
+        </section>
+
+        <section id="methodology">
+            <h2>3. Methodology</h2>
+            <p>The <a href="3_methodology.md">Methodology</a> section explains the decentralized decision-making and pathfinding algorithms used in this research, complete with pseudocode examples and diagrams.</p>
+            <div class="diagram">
+                <img src="methodology_diagram.svg" alt="Methodology Flow Diagram" width="600">
+                <p>Figure 1: Decentralized Decision Algorithm Workflow</p>
+            </div>
+        </section>
+
+        <section id="simulation-container">
+            <h2>Interactive Simulation</h2>
+            <canvas id="simulation"></canvas>
+            <div id="controls">
+                <button onclick="addAgent()">Add Agent</button>
+                <button onclick="resetSimulation()">Reset</button>
+                <label for="speedControl">Simulation Speed:</label>
+                <input type="range" id="speedControl" min="1" max="100" step="1" onchange="updateSpeed(this.value)">
+            </div>
+        </section>
+
+        <section id="results">
+            <h2>4. Results</h2>
+            <p>View the <a href="4_results.md">Results</a> section for detailed performance analysis and comparative graphs showcasing the algorithms in dynamic environments.</p>
+            <div class="diagram">
+                <img src="results_visualization.svg" alt="Results Visualization" width="600">
+                <p>Figure 2: Results Visualization - Performance Metrics Over Time</p>
+            </div>
+        </section>
+
+        <section id="conclusion">
+            <h2>5. Conclusion</h2>
+            <p>The <a href="5_conclusion.md">Conclusion</a> summarizes key findings, implications for future research, and potential practical applications in the field of swarm robotics.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Decentralized Multi-Agent Path Planning. <a href="https://github.com/your-repo">GitHub Repository</a></p>
+    </footer>
+</body>
+</html>
